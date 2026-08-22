@@ -1,9 +1,15 @@
-name: Run Unit Tests of Feature Branches
+name: Run Unit Tests
 
 on:
   push:
     branches:
+      - master
       - 'feature/**'
+      - 'features/**'
+  pull_request:
+    branches:
+      - master
+  workflow_dispatch:
 
 jobs:
   run-unit-test:
