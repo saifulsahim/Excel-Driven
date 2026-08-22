@@ -3,21 +3,23 @@ name: nightly build at 11pm
 on:
   schedule:
     - cron: '0 23 * * *'
+  workflow_dispatch:
 
 jobs:
   nightly_build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v3.3.0
-        
+        uses: actions/checkout@v4
+
       - name: Run Unit Tests
         run: mvn test
 
       - name: Build with Maven
         run: mvn -DskipTests -B package --no-transfer-progress --file ./pom.xml
 
-      - uses: actions/upload-artifact@master
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
         with:
-          name: digibank.war
-          path: ./target/*digitalbank*.war
+          name: ExcelDriven-jar
+          path: ./target/*.jar
